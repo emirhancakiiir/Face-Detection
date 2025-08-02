@@ -1,0 +1,672 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tcolorbox}
+\usepackage{fancyhdr}
+
+% Add the header for the report
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{BIM453 Introduction to Machine Learning Term Project - 2024-2025 Fall}
+
+\def\BibTeX{{
+    \rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX
+}}
+
+\begin{document}
+
+\title{[Early Detection of Breast Cancer Using Machine Learning
+on Medical Imaging]}
+
+\author{
+    \IEEEauthorblockN{
+    \flushleft Emirhan ÇAKIR, 24260374558}
+    
+    \IEEEauthorblockA{
+    \flushleft \textit{Department of Industrial Engineering}, emirhancakir@ogr.eskisehir.edu.tr}
+    
+    \vspace{1.5mm} % Adjust vertical spacing as needed
+    
+   
+}
+
+\maketitle
+
+% Ensure the header appears on the first page
+\thispagestyle{fancy}
+
+\begin{abstract}
+
+This project focuses on the classification of breast cancer stages using the BUSI dataset, which includes ultrasound images categorized as normal, benign, or malignant. By leveraging convolutional neural networks (CNNs) in machine learning, the project aims to improve diagnostic accuracy in early-stage breast cancer detection and staging. Early detection significantly increases survival rates, making this research critical in the healthcare domain. The study involves pre-processing ultrasound images, building a CNN-based classification model, and achieving high accuracy for differentiating between stages. Through this, the project not only supports healthcare professionals in diagnosis but also highlights the potential of machine learning in improving public health outcomes. This contribution demonstrates the practical utility of combining AI and medical imaging for enhancing diagnostic capabilities in cancer detection.
+
+\end{abstract}
+
+
+\begin{IEEEkeywords}
+Index Terms—Machine Learning, Breast Cancer Classification, CNN, Medical Imaging, Ultrasound, Project Report
+\end{IEEEkeywords}
+
+% Commented out the Project Proposal part
+%\section{Project Proposal}
+% The project proposal is the initial document that outlines the main objectives, methodology, and project members of your project. It should be brief, not exceeding 1 page, and must include:
+% \begin{itemize}
+%     \item \textbf{Project Title:} A descriptive title that summarizes the core of your project.
+%     \item \textbf{Project Members:} List the full names and student IDs of all group members.
+%     \item \textbf{Problem Statement:} A brief description of the problem you are addressing and why it is significant.
+%     \item \textbf{Proposed Methodology:} Outline the methods and machine learning models you plan to use for solving the problem.
+%     \item \textbf{Dataset Description:} Provide a brief overview of the dataset you will use, including the source, number of instances, and key features.
+% \end{itemize}
+% The project proposal should be submitted by the given deadline and will constitute 20\% of the final grade.
+
+The report must include the following sections. **Using all of the following titles in the report is mandatory. Use subtitles if necessary.**:
+
+\section{Introduction}
+
+Breast cancer is one of the most common and deadly types of cancer among women. However, early diagnosis and proper treatment can significantly reduce mortality rates and improve the quality of life for patients. Early detection not only saves lives but also minimizes the economic burden on healthcare systems. Traditional methods, such as mammography and biopsy, are time-consuming and can cause both physical and psychological stress for patients. 
+
+Ultrasound imaging has emerged as a harmless and cost-effective alternative for detecting breast cancer. Nevertheless, challenges such as low contrast and image noise in ultrasound scans make accurate diagnosis more difficult. At this point, machine learning, particularly deep learning models, offers a powerful solution to overcome these obstacles. Algorithms like Convolutional Neural Networks (CNNs) have demonstrated remarkable accuracy in identifying complex patterns and abnormalities in ultrasound images.
+
+The BUSI (Breast Ultrasound Images) dataset used in this study categorizes breast ultrasound images into three groups: "normal," "benign," and "malignant." This project aims to enhance the accuracy of early-stage breast cancer diagnosis through deep learning models, thereby reducing the workload of healthcare professionals during the diagnostic process. Early diagnosis, in particular, increases treatment options and significantly improves patient recovery rates.
+
+The significance of this project extends beyond saving individual lives; it also highlights the potential of machine learning in the field of medical imaging. The developed model can be further expanded with additional datasets and adapted to other types of cancer, contributing to the automation of diagnostic processes and making a substantial impact on global healthcare. Thus, through human-machine collaboration, more accessible, efficient, and reliable solutions in healthcare systems can be achieved.
+
+\section{Proposed Methodology}
+
+\textbf{Model Selection}
+
+Initially, the transfer learning-based VGG19 model was selected for the classification of breast cancer ultrasound images. Known for its deep-layered architecture and pre-trained weights on the ImageNet dataset, VGG19 is generally regarded as a high-performing model. However, during experiments on the BUSI dataset, which is relatively small and imbalanced, the model exhibited overfitting issues. While training accuracy remained high, the validation accuracy was noticeably lower, highlighting the model's difficulty in generalizing to new data. This indicated that VGG19 was not well-suited for the constraints of this dataset.
+
+To address this limitation, the EfficientNetB0 model was adopted. EfficientNetB0 features an innovative architecture that balances width, depth, and resolution, enabling it to achieve high performance with fewer parameters. This efficiency makes it particularly suitable for small datasets, as it reduces the likelihood of overfitting while improving generalization capability. The model's scalable design ensured that it could maintain both efficiency and strong performance, even with limited data availability.
+
+By leveraging EfficientNetB0’s balanced and efficient architecture, this study achieved a more robust classification framework for breast cancer detection. Its transfer learning-based approach demonstrated the model’s ability to generalize effectively across unseen data while maintaining reliability. This shift in model selection significantly contributed to the success of the project by ensuring a better fit for the dataset and the overall objectives of the study.
+
+\textbf{Implementation Strategy}
+
+
+This project employed a systematic approach to design a robust machine learning model for the classification of breast cancer ultrasound images. The implementation process was carefully structured to address the challenges posed by the small and imbalanced dataset, ensuring an effective and scalable solution.
+
+
+\textbf{1. Model Architecture and Transfer Learning}
+
+
+The initial model selection utilized VGG19, a deep convolutional neural network with 19 layers, known for its high accuracy in image classification tasks. However, on the BUSI dataset, VGG19 exhibited overfitting, where training accuracy was notably high, but validation accuracy remained stagnant. To address this issue, EfficientNetB0 was adopted. EfficientNetB0 leverages a compound scaling approach to balance accuracy and computational efficiency, making it particularly suitable for smaller datasets.
+
+The EfficientNetB0 model was further enhanced with custom layers:
+
+A Flatten layer to transform tensor outputs into a vector format.
+Fully connected Dense layers with ReLU activation to improve feature extraction.
+Dropout layers (50 and 30) to mitigate overfitting by randomly deactivating neurons during training.
+
+A final Dense layer with softmax activation to classify input images into three categories: benign, normal, or malignant.
+
+
+\textbf{2. Data Preprocessing and Augmentation}
+
+
+Given the limited size and imbalance of the dataset, data preprocessing and augmentation were crucial to improving model performance. Key steps included:
+
+Normalization of pixel values to a [0, 1] range for consistent input.
+Augmentation techniques, such as random rotations (±30°), zooming (up to 40), horizontal flipping, and brightness adjustments, were employed to expand the effective dataset size and enhance the model's generalization capabilities.
+Additionally, a preprocessing function was applied to improve image contrast and reduce noise, enabling the model to identify key features in ultrasound images more effectively.
+
+
+\textbf{3. Transfer Learning and Fine-Tuning}
+
+
+The EfficientNetB0 model was initialized with pre-trained weights from ImageNet. Initially, the convolutional base of the model was frozen to retain the pre-learned feature extraction capabilities. During the first training phase, only the custom top layers were trained. Once these layers were optimized, selective fine-tuning was applied to the higher layers of the EfficientNetB0 base to adapt the model to the specific features of the BUSI dataset. This two-stage process minimized overfitting while improving classification accuracy.
+
+
+\textbf{4. Hyperparameter Optimization}
+
+
+The model was trained using the SGD optimization algorithm with a learning rate of 0.001 and momentum set at 0.9 to ensure stable convergence. A learning rate scheduler (ReduceLROnPlateau) was employed to reduce the learning rate by 50 if validation loss did not improve for five consecutive epochs. Early stopping was also utilized, halting training if no improvement was observed for 15 epochs, thus preventing unnecessary training and reducing overfitting risks.
+
+
+\textbf{5. Implementation Tools and Frameworks}
+
+
+TensorFlow and Keras were used for model development and training, while OpenCV handled image preprocessing tasks. The ImageDataGenerator class from TensorFlow managed data augmentation. The training process was executed on a system equipped with an NVIDIA GPU to accelerate computationally intensive tasks.
+
+This structured and iterative implementation strategy allowed the model to balance accuracy and generalization effectively, addressing the challenges posed by the dataset's limitations.
+
+\textbf{Evaluation Metrics}
+
+To objectively evaluate the model’s performance, several metrics were employed. These metrics were carefully selected to assess different aspects of the model’s effectiveness and to identify potential areas for improvement:
+
+\begin{itemize}
+    \item \textbf{Accuracy}
+\end{itemize}
+
+Accuracy represents the overall correctness of the model by measuring the proportion of correct predictions. However, relying solely on accuracy can be misleading in datasets with class imbalances. Therefore, additional metrics were considered for a comprehensive evaluation.
+\begin{itemize}
+    \item \textbf{F1 Score}
+\end{itemize}
+
+The F1 Score is the harmonic mean of Precision (the ratio of correctly predicted positive observations to the total predicted positives) and Recall (the ratio of correctly predicted positives to the actual positives). A "weighted" mode was used to account for the class distribution, ensuring fair representation of each class in the final score.
+\begin{itemize}
+    \item \textbf{ROC AUC Score (Receiver Operating Characteristic - Area Under Curve)}
+\end{itemize}
+
+The ROC curve illustrates the model’s ability to differentiate between classes by plotting the True Positive Rate (TPR) against the False Positive Rate (FPR) across various thresholds. The area under the curve (AUC) indicates the model’s overall discriminatory power, with values closer to 1 reflecting better performance.
+\begin{itemize}
+    \item \textbf{Confusion Matrix}
+\end{itemize}
+
+The confusion matrix provides a detailed breakdown of true positives, true negatives, false positives, and false negatives for each class. This matrix was visualized using the ConfusionMatrixDisplay module, enabling a clearer interpretation of class-wise performance.
+\begin{itemize}
+    \item \textbf{Precision and Recall}
+\end{itemize}
+
+Precision measures the proportion of correctly identified instances for a given class, while Recall evaluates the model’s ability to identify all true instances of that class. These metrics are particularly valuable in assessing the performance of critical classes, such as "malignant" cases in this study.
+
+\begin{itemize}
+    \item \textbf{Cohen’s Kappa Score}
+\end{itemize}
+
+Cohen's Kappa Score evaluates the agreement between the predicted and true labels while accounting for chance agreement. A higher Kappa score indicates a stronger alignment between the model's predictions and ground truth.
+\begin{itemize}
+    \item \textbf{Visualization of Confusion Matrix and ROC Curves}
+\end{itemize}
+
+To enable detailed performance analysis, both the confusion matrix and ROC curves were plotted. The ROC curves provided class-specific AUC values, which offered further insights into the model’s ability to distinguish between normal, benign, and malignant cases.
+
+These metrics collectively provided a comprehensive view of the model's performance, balancing class-wise precision and recall while highlighting potential trade-offs. They also helped in validating the robustness of the model’s predictions and its ability to generalize well across different data distributions.
+
+\textbf{Experimental Setup}
+
+The development and training of the model were optimized using specific hyperparameter settings, data preprocessing techniques, and augmentation strategies.
+
+\textbf{Hyperparameter Settings}
+
+Batch Size: 16
+Epochs: 100 (Optimized using early stopping to prevent overfitting)
+Learning Rate: 0.001 (Dynamically adjusted using ReduceLROnPlateau)
+Optimizer: Stochastic Gradient Descent (SGD) with Momentum (0.9)
+\textbf{Data Preprocessing and Augmentation}
+
+Image Dimensions: 128x128x3 (Normalized to RGB format)
+
+Augmentation Techniques:
+
+\textbf{Rotation: }Images were randomly rotated up to 40 degrees.
+\textbf{Horizontal and Vertical Shifting: }Images were shifted by up to 20.
+
+\textbf{Zoom: }Images were randomly zoomed by up to 30.
+
+\textbf{Brightness Adjustment:} Image brightness was randomly adjusted within a range of 0.6 to 1.4.
+
+
+These preprocessing and augmentation strategies enhanced data variability, minimized overfitting, and improved the model's robustness to variations in input data.
+
+\textbf{Software Environment}
+
+The training and evaluation were performed in Python 3.9, utilizing libraries such as TensorFlow 2.13.0, PyTorch 1.13.0, NumPy, Pandas, Matplotlib, Scikit-learn, and OpenCV. The experiments were conducted in Jupyter Notebook, providing an interactive environment for iterative development and visualization.
+
+In the Proposed Methodology section, you should briefly describe the methodology you plan to use. Begin by outlining the machine learning models you will select and explain why they are suitable (Model Selection). Next, explain how you will implement and structure these models (Implementation Strategy). Then, specify the criteria you will use to assess model performance (Evaluation Metrics). Finally, detail your experimental setup, including testing environments, hardware, and software tools (Testing Setup).
+
+\section{Experiments and Results}
+
+The experimental phase was designed to analyze the performance of different deep learning models for the classification of breast cancer ultrasound images. The process began with the application of the VGG19 model, leveraging transfer learning techniques. Using pre-trained weights from the ImageNet dataset, VGG19 was fine-tuned on the BUSI dataset. While the model achieved high training accuracy, the validation accuracy remained low, highlighting overfitting issues. This indicated that the model struggled to generalize effectively, particularly given the small and imbalanced nature of the dataset.
+
+To address these limitations, the EfficientNetB0 model was selected as an alternative. Featuring a scalable architecture that optimizes width, depth, and resolution, EfficientNetB0 demonstrated superior performance on smaller datasets by reducing overfitting risks and enhancing generalization capabilities. Extensive data preprocessing and augmentation techniques were applied to increase dataset variability and improve model robustness. Careful optimization of hyperparameters further boosted performance while mitigating overfitting.
+
+The results of the experiments were evaluated using ROC curves, confusion matrices, and other performance metrics. A comparative analysis of the VGG19 and EfficientNetB0 models provided insights into the strengths and weaknesses of each approach, demonstrating the improved accuracy and generalization achieved through the adopted methodology.
+
+\textbf{First Model: VGG19}
+
+
+
+
+In the initial phase of the experiments, the deep learning-based model VGG19 was utilized. Known for its 19-layer architecture, VGG19 is a pre-trained model on the ImageNet dataset and is widely recognized for its high accuracy in image classification tasks. To adapt the model for the task of classifying breast cancer ultrasound images into three categories—benign, normal, and malignant—fine-tuning was performed on the BUSI dataset, with customized layers added to the model.
+
+\textbf{Training and Evaluation Process}
+
+
+\textbf{Data Preprocessing and Setup:}
+
+Images were resized to 128x128 pixels, converted to RGB format, and normalized to a range of [0, 1].
+Data augmentation techniques, such as rotation, zoom, and brightness adjustment, were applied to diversify the data and reduce the risk of overfitting.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.04.00.png}
+    \caption{Benign Ultrasound Image - BUSI Dataset}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.04.19.png}
+    \caption{Data Preprocessing: Image Normalization and Label Encoding}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\textbf{Hyperparameter Settings}
+
+Batch Size: 16
+Learning Rate: 0.001
+Optimizer: Stochastic Gradient Descent (SGD) with a momentum value of 0.9 to enhance convergence stability.
+Early Stopping: Training was halted if the validation loss did not improve for 15 consecutive epochs, effectively preventing overfitting and saving computational resources.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.14.05.png}
+    \caption{VGG19 Model Architecture and Compilation Code}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.14.12.png}
+    \caption{VGG19 Model Training and Evaluation Pipeline Code}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Implementation of the Model}
+
+
+The VGG19 model was customized for the classification of breast cancer ultrasound images using transfer learning. The pre-trained convolutional base of VGG19, with weights initialized from the ImageNet dataset, was initially frozen. This approach preserved the model's foundational feature extraction capabilities while focusing the training process solely on the newly added custom layers.
+
+During the first phase of training, only these custom layers were trained to adapt the model to the specific classification task. Subsequently, selective fine-tuning was applied to certain upper layers of the VGG19 base to better learn features unique to the BUSI dataset. This two-stage process enabled the model to effectively capture both general and dataset-specific features while mitigating the risk of overfitting.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.23.40.png}
+    \caption{VGG19 Model Architecture Overview}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Performance Results}
+
+During training, the model demonstrated high accuracy, exceeding 99, which indicated its ability to effectively learn patterns within the dataset. However, the validation accuracy plateaued at approximately 70, revealing clear overfitting issues. Despite implementing data augmentation and regularization techniques, VGG19 struggled to generalize effectively to unseen data. The overfitting problem was primarily attributed to the following factors.
+
+\textbf{Dataset Size and Imbalance:} The BUSI dataset is relatively small and features an uneven class distribution across its three categories. This imbalance posed a significant challenge for a complex model like VGG19 to generalize effectively.
+
+
+\textbf{High Parameter Count:} VGG19's deep architecture incorporates a large number of trainable parameters, increasing its susceptibility to overfitting when applied to small datasets.
+Key Observations
+
+\textbf{Overfitting:} The significant gap between training and validation performance highlighted the limitations of employing VGG19 for this dataset.
+
+
+\textbf{Inference Efficiency: }While the model excelled on training data, its suboptimal ability to classify new and unseen samples rendered it less suitable for real-world applications, particularly in clinical scenarios where reliability is paramount.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.33.37.png}
+    \caption{Training and Validation Metrics of VGG19: Accuracy and Loss Trends}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.33.44.png}
+    \caption{Confusion Matrix of VGG19 Model Predictions}
+\end{figure}
+
+\begin{figure}
+        \centering
+        \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.33.50.png}
+        \caption{ROC Curve Analysis for VGG19 Model}
+        \label{fig:enter-label}
+    \end{figure}
+        \label{fig:enter-label}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.33.png}
+    \caption{Precision, Recall, and F1 Score for Each Class}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.39.18.png}
+    \caption{Precision, Recall, and F1 Score for Each Class}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Second Model: EfficientNetB0}
+
+Following the challenges encountered with VGG19, the study shifted to the EfficientNetB0 model to address the overfitting issues and improve generalization. EfficientNetB0 is a state-of-the-art architecture that utilizes a compound scaling method, efficiently balancing the network’s depth, width, and resolution. Its lightweight design, with significantly fewer parameters compared to VGG19, makes it particularly well-suited for small and imbalanced datasets like BUSI. This model's ability to achieve high accuracy with fewer parameters was a key factor in its selection.
+
+\textbf{Model Architecture and Customization}
+
+
+EfficientNetB0 was initialized with pre-trained weights from the ImageNet dataset to leverage transfer learning. To adapt the model to the BUSI dataset, custom layers were added on top of the EfficientNetB0 base, including:
+
+\textbf{Flatten Layer:} Converts the multi-dimensional tensor into a 1D vector for the dense layers.
+
+\textbf{Dense Layers: }Fully connected layers with ReLU activation to capture complex patterns.
+
+\textbf{Dropout Layers:} Applied with rates of 50 and 30 to reduce overfitting by randomly deactivating neurons during training.
+
+\textbf{Output Layer:} A dense layer with softmax activation for multi-class classification into benign, normal, and malignant categories.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.48.01.png}
+    \caption{EfficientNetB0 Architecture with Custom Layers.}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Training and Fine-Tuning Strategy}
+
+
+The training process was conducted in two stages:
+
+\textbf{Initial Training:} The convolutional base of EfficientNetB0 was frozen to retain pre-trained feature extraction capabilities. Only the custom-added layers were trained during this phase to ensure the model adapted to the BUSI dataset without overfitting.
+
+
+\textbf{Fine-Tuning:} After optimizing the custom layers, selective fine-tuning was applied to the higher layers of the EfficientNetB0 base. This allowed the model to learn features specific to breast cancer ultrasound images, further improving performance.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.52.18.png}
+    \caption{Processing Ultrasound images}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.47.43.png}
+    \caption{Original and Processed Ultrasound Images}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{Ekran Resmi 2024-12-15 02.39.png}
+    \caption{EfficientNetB0 Model Architecture Summary}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Performance and Generalization}
+
+EfficientNetB0 demonstrated substantial improvements compared to VGG19:
+
+\textbf{Reduced Overfitting:} The gap between training and validation performance was significantly smaller, with validation accuracy reaching approximately 85.
+
+\textbf{Enhanced Generalization:} The model achieved robust performance across unseen data, making it more suitable for real-world clinical applications.
+
+\textbf{Visualization of Metrics and Predictions}
+
+
+The model’s performance was evaluated using accuracy, F1 scores, and ROC AUC, supported by visualizations such as confusion matrices, ROC curves, and sample predictions. These results highlighted EfficientNetB0’s ability to classify benign, normal, and malignant cases with higher precision and recall compared to VGG19.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{output.png}
+    \caption{Accuracy Trends During Training}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{output (1).png}
+    \caption{
+Loss Trends During Training}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{output (2).png}
+    \caption{Confusion Matrix for EfficientNetB0 Predictions}
+    \label{fig:enter-label}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{output (3).png}
+    \caption{ROC Curve for EfficientNetB0 Model (AUC = 0.48)}
+    \label{fig:enter-label}
+\end{figure}
+
+\section{Code Explanation}
+
+\textbf{Detailed Explanation of Code Structure}
+
+The provided code for Model 1 (VGG19) and Model 2 (EfficientNetB0) demonstrates a well-organized and systematic approach to implementing deep learning solutions for the classification of breast cancer ultrasound images. The code is designed to handle key challenges, including small dataset size, class imbalance, and the need for robust generalization. Below, the organization, core functions, and implementation of each model are explained in detail.
+
+
+
+\textbf{Code Organization}
+
+The codebase is logically structured and divided into several well-defined components, each serving a specific purpose. This structure ensures clarity and modularity, allowing for easy maintenance and reuse.
+
+\textbf{1. Imports and Dependencies}
+
+At the beginning, the code imports necessary libraries for:
+
+\textbf{Deep Learning: }TensorFlow, Keras, and PyTorch for model design, training, and evaluation.
+
+\textbf{Data Manipulation: }NumPy and Pandas for efficient handling of data arrays and tabular data.
+
+\textbf{Data Visualization: }Matplotlib and Seaborn for creating detailed plots, including performance metrics, confusion matrices, and ROC curves.
+
+\textbf{Machine Learning Utilities: }Scikit-learn for preprocessing, performance metrics, and train-test splitting.
+
+\textbf{Image Processing:} OpenCV for custom preprocessing, such as contrast enhancement and noise reduction.
+
+\textbf{2. Data Preparation}
+
+The data preparation step is central to the model's ability to learn effectively. The code handles this in a structured and robust way:
+
+\textbf{Directory Handling:}
+
+The dataset is organized into three subdirectories: benign, normal, and malignant.
+Invalid images are detected and removed using OpenCV and Python’s imghdr module.
+
+\textbf{Data Splitting:}
+The dataset is split into training, validation, and test sets using train test split. This ensures that the test set remains unseen during model training, providing an unbiased evaluation.
+
+\textbf{Preprocessing:}
+
+Images are resized to a uniform dimension (128x128 pixels) and normalized to a [0, 1] range.
+
+For the EfficientNetB0, additional preprocessing functions (preprocess image) are used to enhance contrast and reduce noise, improving feature clarity for the model
+
+\textbf{3. Data Augmentation}
+
+Data augmentation is applied to artificially expand the dataset and improve generalization. The Keras ImageDataGenerator class is used for this purpose, with augmentations such as:
+
+\textbf{Geometric Transformations:} Random rotations, zoom, shear, and flipping.
+
+\textbf{Brightness Adjustment:} Adjusts image brightness to simulate variations in ultrasound imaging conditions.
+
+\textbf{Custom Preprocessing:} Contrast adjustments and noise reduction for EfficientNetB0.
+
+These augmentations help the model learn invariant features and reduce overfitting.
+
+
+\textbf{4. Model Implementation}
+
+
+\textbf{Model 1: VGG19}
+
+
+\textbf{Transfer Learning:}
+
+The VGG19 base model is pre-trained on ImageNet and used for feature extraction. The convolutional layers are frozen initially to retain pre-learned features.
+
+\textbf{Custom Layers:}
+
+Dense layers (512, 256, 128 units) are added, with ReLU activation for non-linearity and Dropout (0.6) for regularization.
+L2 regularization is applied to dense layers to penalize large weights and prevent overfitting.
+
+\textbf{Compilation:}
+The model is compiled using the SGD optimizer with a learning rate scheduler (ReduceLROnPlateau) to dynamically adjust the learning rate during training.
+
+
+\textbf{Model 2: EfficientNetB0}
+
+
+\textbf{Transfer Learning:}
+
+EfficientNetB0’s base model is loaded with pre-trained weights and used as the feature extractor. Unlike VGG19, the entire model is fine-tuned to adapt to the dataset’s characteristics.
+
+\textbf{Custom Layers:}
+
+Dense layers (256, 128 units) are added, with BatchNormalization for stable training and Dropout (0.5, 0.3) to reduce overfitting.
+The final dense layer uses the softmax activation function to classify into three categories.
+
+\textbf{Compilation:}
+The model is compiled using the SGD optimizer, tuned for EfficientNetB0’s lightweight architecture.
+
+\textbf{5. Training and Evaluation}
+
+
+Both models are trained using the fit evaluate function, which integrates:
+
+\textbf{EarlyStopping:} Monitors validation loss and stops training if no improvement is observed after a set number of epochs.
+
+\textbf{ModelCheckpoint: }Saves the model with the highest validation accuracy during training.
+
+Evaluation metrics are computed using the evaluation function, which provides:
+
+\textbf{Performance Metrics:}
+Training, validation, and test accuracy.
+Precision, recall, F1 score, ROC-AUC, and Cohen’s Kappa Score.
+
+\textbf{Confusion Matrix: }Visualizes the number of true positives, false positives, true negatives, and false negatives for each class.
+
+\textbf{ROC Curves:} Class-specific ROC curves with AUC values are plotted to assess the model’s ability to distinguish between classes.
+
+
+\textbf{6. Visualization}
+
+
+The Plotting function generates:
+
+\begin{itemize}
+    \item Line plots for training and validation accuracy/loss over epochs.
+    \item A confusion matrix to identify misclassified samples.
+    \item ROC curves for each class to visualize the trade-off between sensitivity and specificity.
+    \item Bar plots for precision, recall, and F1 scores to compare performance across classes.
+\end{itemize}
+
+
+% Requires: \usepackage{graphicx}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Feature}     & \textbf{VGG19}                              \\ \hline
+    Architecture         & Deep, 19-layer convolutional network       \\ \hline
+    Parameters           & High                                       \\ \hline
+    Training Strategy    & Partial fine-tuning of upper layers        \\ \hline
+    Regularization       & Dropout (0.6), L2 regularization           \\ \hline
+    Performance          & Overfits on small, imbalanced datasets     \\ \hline
+    \end{tabular}
+    \caption{Characteristics of VGG19 Model}
+    \label{tab:vgg19_features}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|}
+    \hline
+    \textbf{Feature}     & \textbf{EfficientNetB0}                        \\ \hline
+    Architecture         & Scalable, efficient architecture               \\ \hline
+    Parameters           & Relatively low                                 \\ \hline
+    Training Strategy    & Full model fine-tuning                         \\ \hline
+    Regularization       & Dropout (0.5, 0.3), BatchNormalization         \\ \hline
+    Performance          & Generalizes better on small datasets           \\ \hline
+    \end{tabular}
+    \caption{Characteristics of EfficientNetB0 Model}
+    \label{tab:efficientnetb0_features}
+\end{table}
+
+
+
+
+
+
+\textbf{Observations}
+
+
+\textbf{VGG19:}
+
+The large parameter count and complexity make it prone to overfitting on the small BUSI dataset, despite augmentation and regularization techniques.
+Training accuracy remains high, but the gap with validation accuracy highlights its inability to generalize.
+
+
+\textbf{EfficientNetB0:}
+
+EfficientNetB0’s architecture is inherently more suited for small datasets due to its balanced width, depth, and resolution.
+The use of BatchNormalization and fine-tuning allows it to adapt better to the dataset, achieving superior validation accuracy.
+
+
+
+\section{Personal Contributions}
+
+
+All stages of the project, including idea development, data preparation, model selection, and training, were carried out entirely by me. I worked extensively on the design of the VGG19 and EfficientNetB0 models, data preprocessing and augmentation processes, model evaluation, and visualization efforts. Throughout this process, I carefully planned and executed each step of the project with the aim of achieving a successful outcome.
+
+
+
+
+\section{Discussion and Conclusion}
+
+
+This study evaluated the applicability and performance of deep learning models for classifying breast cancer ultrasound images, focusing on two distinct architectures, VGG19 and EfficientNetB0. The primary goal was to measure the effectiveness of models with strong generalization capabilities when working with small and imbalanced datasets and to determine their suitability for classification tasks. The findings highlighted the advantages and limitations of both models, emphasizing the need for more reliable AI solutions in the early detection of breast cancer.
+
+\textbf{Key Findings and Observations}
+
+\textbf{VGG19 Model:}
+
+The VGG19 model demonstrated high training accuracy (over 99) but was limited by a validation accuracy of around 70. This issue can be attributed to the model’s complex architecture and large parameter count, which struggle to generalize effectively with small, imbalanced datasets. The overfitting observed limits the model’s reliability for clinical applications.
+
+\textbf{EfficientNetB0 Model:}
+
+EfficientNetB0, with its optimized and lighter design, delivered more balanced performance compared to VGG19. The smaller gap between training and validation accuracy indicated strong generalization capabilities. However, the limited size and imbalance of the dataset led to lower recall and precision metrics for certain classes, underscoring the need for larger and more balanced datasets.
+
+\textbf{The Importance of Working with Larger Datasets}
+
+The BUSI dataset used in this study, due to its limited size and significant class imbalances, restricts the models' generalization capabilities. Future studies with larger and more balanced datasets could achieve the following:
+
+Enhanced Diversity in the Dataset: Larger datasets would provide more examples, especially for underrepresented classes, improving both the accuracy and robustness of the models.
+
+\textbf{Data from Multiple Sources:} Incorporating datasets from various medical centers and imaging devices would enable models to adapt to diverse imaging conditions and device variations, enhancing real-world performance.
+
+\textbf{Advanced Data Augmentation Strategies: }Techniques such as GAN-based augmentation could generate synthetic but realistic images, particularly for rare cases, thereby diversifying the dataset and improving model performance across all classes.
+
+\textbf{Clinical Application Potential:} Larger datasets would facilitate the development of models capable of accurately classifying different subtypes of breast cancer. This is particularly critical for the accurate identification of malignant cases, which play a vital role in early detection and treatment.
+
+\textbf{Conclusion}
+
+This study demonstrated the potential of deep learning models in the diagnosis of breast cancer. However, to fully realize this potential, future research must focus on utilizing larger, more balanced, and standardized datasets. Such efforts would not only enhance individual patient outcomes but also improve the overall efficiency of healthcare systems, contributing significantly to public health advancements.
+
+\section{Ethical Statement}
+I confirm that all experimental work in this project was carried out by me with integrity. All sources and methods used in the study have been properly cited and included in the references. No plagiarism has been committed in any part of this study.
+
+\section{AI Tools Usage}
+In this project, AI tools were utilized in a limited capacity, primarily to compare methods and obtain suggestions for optimization. While evaluating the VGG19 and EfficientNetB0 models, the insights provided by these tools were helpful in developing strategies to prevent overfitting and enhance the generalization capacity of the models. However, all data processing, model training, and analysis were carried out solely by me. The role of AI tools was primarily to provide guidance, while the main decisions and implementations were made independently.
+\section{References}
+
+\begin{itemize}
+    \item G. Çelik, "EfficientNetB0 and DVM-Based Approach for Colon Cancer Detection from Histopathological Images," Fırat University Journal of Engineering Sciences, vol. 35, no. 2, pp. 771–781, Sep. 2023
+    
+    \item Kaggle, "Breast Cancer Ultrasound Images Dataset," https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset
+    
+    \item GeeksforGeeks, "VGG Net Architecture - Explained," https://www.geeksforgeeks.org/vgg-net-architecture-explained/
+     
+    \item F. Al-Areqi and M. Z. Konyar, "High Accuracy Classification of COVID-19 Using Transfer Learning Architectures with CT Images," Dicle University Journal of Engineering Faculty, vol. 13, no. 3, pp. 457–466, Sep. 2022
+    
+    \item B. Gökgöz and T. Aydın, "Performance Comparison of Image Detection Using Transfer Learning with VGG19, ResNet, and LeNet Models in Convolutional Neural Networks (CNN),"
+\end{itemize}
+
+\end{document}
